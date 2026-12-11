@@ -24,6 +24,30 @@
           "value": "此问要求确定维数的奇偶性是否决定每个几乎完美非线性置换的二维平坦和在非零值上的原像大小分布。"
         }
       },
+      "review": {
+        "boundary_cases": "The flat definition starts at dimension two and the odd branch starts at three. The even branch is conditional on an APN permutation, including at dimensions two and four where such a permutation cannot occur.",
+        "correspondence": {
+          "conclusion": "The zero output has no preimages, every nonzero fiber size agrees in odd dimension, and exactly two fiber sizes occur on nonzero outputs in even dimension.",
+          "correspondence": "Transport along a binary basis preserves sums, finite cardinalities and the derivative condition. The two value classes in the even branch are the level sets of the fiber size.",
+          "definitions": "Section Two supplies the APN and flat predicates. Equations Ten and Thirteen supply the flat sum and its fiber size. Pages nineteen and twenty-one define the two balance conditions.",
+          "hypotheses": "Every binary dimension from two onward is included. Each self-map under consideration is both a bijection and almost perfect nonlinear.",
+          "reviewer": "site-review-Wef3Pb2ZFTaX02UOEqMxWu3UfhmNbBOp3KUzTUXzR1g",
+          "scope": "The frozen proposition keeps the conjunction of the two parity-conditional assertions. It expresses the property whose truth the authors ask about and can receive either a proof or a disproof.",
+          "source_statement": "The two parity branches are stated together in Section Four, Open Problem Three, on page twenty-five of arXiv version two, and repeated on page twenty-six."
+        },
+        "dependencies": "The APN zero-fiber argument and the flat count justify the chosen representation. The frozen target imports Mathlib and uses finite sets, additive coordinates and natural cardinalities.",
+        "domains": "The additive group of the finite field is modeled by binary coordinate tuples. Inputs to the sum map are unordered four-point affine sets and the count is over their fibers.",
+        "evidence": {
+          "audit_sha256": "bcaa888e26a6e40d66ce4bda176c1e5f6932a319a9ddbdbe79215d8828b07b82",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3af590699ba4b871f128be29b1cbbace00739549601824f14e9e176cde4bf66a"
+        },
+        "nonvacuity": "The source gives the inverse permutation in odd dimension and Dillon’s permutation in dimension six. Both cases show that the hypotheses occur in the respective branches.",
+        "preparer": "site-publication-9378566c4466a24c5a48e5fcedd79c23c9923e4e",
+        "reviewer": "site-review-Wef3Pb2ZFTaX02UOEqMxWu3UfhmNbBOp3KUzTUXzR1g",
+        "source_sha256": "adc15532739ac567baaf727ff87b8e2c638bac47ee48c449e4afa897815e3648",
+        "target_digest": "855b3d60d4a9c8477480421643b2e52dfdb57ab9765125461af945a5fbd6e932"
+      },
       "source": {
         "authors": [
           "René Rodríguez-Aldama",
@@ -37,7 +61,7 @@
         "revision": "9378566c4466a24c5a48e5fcedd79c23c9923e4e",
         "sha256": "adc15532739ac567baaf727ff87b8e2c638bac47ee48c449e4afa897815e3648"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "855b3d60d4a9c8477480421643b2e52dfdb57ab9765125461af945a5fbd6e932"
     }
   }
