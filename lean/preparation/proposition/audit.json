@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ambient space and the collection of two-flats are defined starting in dimension two. The smallest dimension in the odd branch is three.",
+      "clause": "dimension-and-permutation",
+      "conclusion": "Both parity implications apply to the same given permutation in its own ambient dimension.",
+      "definitions": "Section Two fixes a binary basis for the finite field. Coordinate tuples over the field with two elements model the resulting additive vector space.",
+      "dependencies": "A change of binary basis transports the derivative, affine two-flats, their sums and bijectivity. Field multiplication is unnecessary for this statement.",
+      "hypotheses": "The dimension bound comes from Equation Two, and the permutation in Open Problem Three is a bijection of the whole space.",
+      "nonvacuity": "The odd-dimensional inverse permutation from Example Four dot Two and the six-dimensional Dillon permutation from Example Four dot Three illustrate the two scopes.",
+      "quantifiers": "The target quantifies over every natural dimension at least two and every self-map of its binary vector space, with bijectivity as a hypothesis.",
+      "scope_and_credit": "The four authors pose the APN permutation question in Open Problem Three on page twenty-five and restate it in Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In each allowed dimension there is a nonzero direction. The zero output may be included in the derivative condition without excluding any APN permutation.",
+      "clause": "apn-derivative-bound",
+      "conclusion": "At most two solutions in each derivative fiber is the same APN condition as differential uniformity exactly two in the paper.",
+      "definitions": "The derivative takes the sum of the values at a point and its translate by the direction. The subtype cardinality counts the points solving that equation.",
+      "dependencies": "Characteristic two makes translation by a nonzero direction an involution and preserves the derivative value on each pair.",
+      "hypotheses": "Bijectivity is a separate assumption, and the derivative bound applies for every direction except the zero vector.",
+      "nonvacuity": "A nonzero direction pairs each solution with a distinct translated solution. Some fiber is nonempty, so the greatest size is at least two.",
+      "quantifiers": "For every nonzero direction and every output, including zero, the target bounds the number of solutions of the derivative equation.",
+      "scope_and_credit": "The APN definition and the paired-solutions observation are in Section Two on page five of the fixed version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension two the entire space is one flat. For any flat, two distinct nonzero differences from a chosen base point are linearly independent over the binary field.",
+      "clause": "affine-two-flats",
+      "conclusion": "The flat predicate used in the fiber count selects exactly the sets of the manuscript, including translates of linear two-dimensional subspaces.",
+      "definitions": "Equation Two identifies two-flats with four distinct points whose sum is zero. A finite set supplies distinctness, and its cardinality is required to be four.",
+      "dependencies": "The zero-sum condition determines the fourth point as the affine parallelogram completion of the other three. Each such parallelogram has zero point sum.",
+      "hypotheses": "The equivalence is for a binary affine space of dimension at least two, with point sums taken in its additive vector space.",
+      "nonvacuity": "In every admitted dimension, the origin, two independent coordinate vectors and their sum form a four-point flat.",
+      "quantifiers": "The flat parameter ranges over all affine two-flats of the given space. Each underlying set is counted once.",
+      "scope_and_credit": "Section Two, Equation Two, gives the point-set characterization used in the formal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cardinality function is defined for all outputs, including zero and any output with an empty set of flat preimages.",
+      "clause": "flat-sum-and-fiber-cardinality",
+      "conclusion": "The sum of the map values induces the same output fiber sizes as the manuscript, regardless of the order in which the four points are listed.",
+      "definitions": "Equation Ten defines the flat-sum map, and Equation Thirteen identifies its fiber cardinality. The target stores the latter as a natural number.",
+      "dependencies": "Finset summation uses the commutative addition on the binary vector space, and the finite-set subtype counts flats rather than orderings.",
+      "hypotheses": "The point-set condition is applied before taking the cardinality, and the given self-map is evaluated at each point of that set.",
+      "nonvacuity": "Every flat contributes once to the fiber of its unique sum, so the fibers partition a nonempty collection.",
+      "quantifiers": "For every possible output, the count ranges over all two-flats with that output and sums the map values at the points of each flat.",
+      "scope_and_credit": "Page seventeen, Equation Ten and footnote five, credit Carlet for the map and record Dillon’s observation about its image. Page nineteen gives the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-fiber assertion already follows under APN in all allowed dimensions, including the lower boundary if an APN map is given.",
+      "clause": "zero-fiber",
+      "conclusion": "The common conjunction at the start of the formal conclusion expresses the empty zero fiber required by both clauses of the manuscript.",
+      "definitions": "The zero fiber consists of precisely those two-flats on which the four values of the permutation sum to zero.",
+      "dependencies": "If a flat has sum zero, translation along one nonzero edge gives two pairs with equal derivative values, so all four points lie in one derivative fiber.",
+      "hypotheses": "The derivative bound holds in every nonzero direction and each affine two-flat has four distinct points.",
+      "nonvacuity": "The condition addresses a distinguished output of a map on a nonempty collection of flats, and the known permutation examples realize the hypotheses.",
+      "quantifiers": "For every admitted APN permutation, the zero output has no flat preimages in either parity branch.",
+      "scope_and_credit": "The zero-fiber condition appears in the page nineteen balance definition and follows for the page twenty-one partition setting from APN.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admitted odd dimension is three. The two output variables may coincide, as allowed by the original definition.",
+      "clause": "odd-dimension-balance",
+      "conclusion": "The universal equality of the two natural-number counts is paired with the zero-fiber condition already stated in the formal conclusion.",
+      "definitions": "The balance definition on page nineteen requires equality of all nonzero fiber sizes and an empty zero fiber.",
+      "dependencies": "The correspondence uses the flat-sum and fiber definitions. The fourth Walsh moment criterion of Theorem Four dot One gives an equivalent property.",
+      "hypotheses": "The ambient dimension is odd and at least two, and the given self-map remains subject to the bijectivity and APN hypotheses.",
+      "nonvacuity": "Example Four dot Two gives the odd-dimensional inverse permutation, which lies in the domain of this branch.",
+      "quantifiers": "For each admissible odd dimension and each APN permutation, all pairs of nonzero output vectors are compared.",
+      "scope_and_credit": "This is the odd branch of Open Problem Three. Page twenty credits Carlet’s earlier characterization, and the question itself belongs to the four paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension two a permutation uses all four vectors on the single flat, so its flat sum is zero and APN fails. The branch is conditional on having an APN permutation.",
+      "clause": "even-dimension-two-balance",
+      "conclusion": "The representatives realize distinct fiber sizes. Their two level sets are disjoint, nonempty, and exhaust the nonzero outputs, and the zero fiber is empty.",
+      "definitions": "Page twenty-one expresses two-balance by a nonzero-codomain partition with constant fiber size on each part. The corresponding partition of flats is taken by preimage.",
+      "dependencies": "If the two constants coincided, the ratio of the flat count to the number of nonzero outputs would be an integer. Its denominator is three. The numerator is a product of two factors. The first is two raised to the power given by the dimension decreased by two. The second is one less than two raised to the power given by the dimension decreased by one. For even dimension the second factor is one modulo three, and the first is a power of two, so the ratio is nonintegral.",
+      "hypotheses": "Evenness, bijectivity and APN remain the only branch hypotheses. The paper’s open problem imposes no particular shape on the partition.",
+      "nonvacuity": "Example Four dot Three exhibits the six-dimensional Dillon permutation, with two nonzero fiber sizes and both classes populated.",
+      "quantifiers": "For each admissible even dimension and APN permutation, two nonzero representatives may depend on that permutation. Every nonzero output is compared to them.",
+      "scope_and_credit": "This is the even branch of Open Problem Three. Theorem Four dot Two adds a partition-shape hypothesis, and Examples Four dot Three and Four dot Four address particular maps.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3af590699ba4b871f128be29b1cbbace00739549601824f14e9e176cde4bf66a",
+  "repository": "lean4human/L4H-20261211-175720-A0F4-TwoFlatSumBalanceForAlmostPerfectNonlinearPermutations",
+  "reviewer_operation": "site-review-Wef3Pb2ZFTaX02UOEqMxWu3UfhmNbBOp3KUzTUXzR1g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript and Lean target cover the complete Open Problem Three on page twenty-five, including both dimension parities and the permutation hypothesis. The definitions from Sections Two and Four account for all point sets, sums and output fibers. In even dimension the flat-count divisibility condition on page nineteen excludes equal constants across the two classes. Both branches quantify over the APN permutations in their dimensions, with arbitrary value classes in the even branch. The question is repeated as one research challenge on page twenty-six.",
+  "source_digest": "adc15532739ac567baaf727ff87b8e2c638bac47ee48c449e4afa897815e3648",
+  "target_id": "proposition"
+}
