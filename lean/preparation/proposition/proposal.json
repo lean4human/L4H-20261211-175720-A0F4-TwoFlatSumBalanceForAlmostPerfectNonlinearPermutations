@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ and let $F\\colon\\mathbb{F}_{2^n}\\to\\mathbb{F}_{2^n}$ be an almost perfect nonlinear (APN) permutation. Let $\\mathcal A_{2,n}$ be the set of all two-dimensional affine subspaces of $\\mathbb{F}_{2^n}$ over $\\mathbb{F}_2$. Define the sum map and its fiber sizes by",
+      "id": "dimension-and-permutation",
+      "lean_fragment": "  ∀ n : ℕ, 2 ≤ n →\n    let V := Fin n → ZMod 2\n    ∀ F : V → V, Function.Bijective F →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here a permutation is a bijection, and the APN condition means that for every $a\\in\\mathbb{F}_{2^n}\\setminus\\{0\\}$ and every $b\\in\\mathbb{F}_{2^n}$,\n$$\n\\bigl|\\{x\\in\\mathbb{F}_{2^n}\\mid F(x+a)+F(x)=b\\}\\bigr|\\le 2.\n$$",
+      "id": "apn-derivative-bound",
+      "lean_fragment": "      (∀ a b : V, a ≠ 0 →\n        Nat.card {x : V // F (x + a) + F x = b} ≤ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 2$ and let $F\\colon\\mathbb{F}_{2^n}\\to\\mathbb{F}_{2^n}$ be an almost perfect nonlinear (APN) permutation. Let $\\mathcal A_{2,n}$ be the set of all two-dimensional affine subspaces of $\\mathbb{F}_{2^n}$ over $\\mathbb{F}_2$. Define the sum map and its fiber sizes by",
+      "id": "affine-two-flats",
+      "lean_fragment": "        Nat.card {A : Finset V //\n          A.card = 4 ∧ Finset.sum A (fun x => x) = 0 ∧ Finset.sum A F = b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Phi_F(A)=\\sum_{x\\in A} F(x),\\qquad\nm_F(b)=\\bigl|\\{A\\in\\mathcal A_{2,n}\\mid \\Phi_F(A)=b\\}\\bigr|\n$$\nfor $A\\in\\mathcal A_{2,n}$ and $b\\in\\mathbb{F}_{2^n}$. Does every such $F$ satisfy the following assertions?",
+      "id": "flat-sum-and-fiber-cardinality",
+      "lean_fragment": "      let fiberSize := fun b : V =>\n        Nat.card {A : Finset V //\n          A.card = 4 ∧ Finset.sum A (fun x => x) = 0 ∧ Finset.sum A F = b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $n$ is odd, $\\Phi_F$ is balanced. That is, $m_F(0)=0$ and $m_F(b)=m_F(c)$ for every pair of nonzero values $b,c\\in\\mathbb{F}_{2^n}$.\n- If $n$ is even, $\\Phi_F$ is two-balanced. That is, $m_F(0)=0$ and the nonzero values of $\\mathbb{F}_{2^n}$ can be partitioned into two nonempty classes on each of which $m_F$ is constant. In these even dimensions the two constants must be distinct.",
+      "id": "zero-fiber",
+      "lean_fragment": "      fiberSize 0 = 0 ∧\n        (Odd n → ∀ b c : V, b ≠ 0 → c ≠ 0 → fiberSize b = fiberSize c) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $n$ is odd, $\\Phi_F$ is balanced. That is, $m_F(0)=0$ and $m_F(b)=m_F(c)$ for every pair of nonzero values $b,c\\in\\mathbb{F}_{2^n}$.",
+      "id": "odd-dimension-balance",
+      "lean_fragment": "      fiberSize 0 = 0 ∧\n        (Odd n → ∀ b c : V, b ≠ 0 → c ≠ 0 → fiberSize b = fiberSize c) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $n$ is even, $\\Phi_F$ is two-balanced. That is, $m_F(0)=0$ and the nonzero values of $\\mathbb{F}_{2^n}$ can be partitioned into two nonempty classes on each of which $m_F$ is constant. In these even dimensions the two constants must be distinct.",
+      "id": "even-dimension-two-balance",
+      "lean_fragment": "      fiberSize 0 = 0 ∧\n        (Odd n → ∀ b c : V, b ≠ 0 → c ≠ 0 → fiberSize b = fiberSize c) ∧\n        (Even n →\n          ∃ b c : V, b ≠ 0 ∧ c ≠ 0 ∧ fiberSize b ≠ fiberSize c ∧\n            ∀ d : V, d ≠ 0 → fiberSize d = fiberSize b ∨ fiberSize d = fiberSize c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9378566c4466a24c5a48e5fcedd79c23c9923e4e",
+  "reading": {
+    "en": {
+      "contribution": "This target formulates both parts of Open Problem Three. It asks whether every almost perfect nonlinear permutation gives equal counts on nonzero outputs in odd dimension and exactly two different counts in even dimension. The zero output has no preimages in either branch.",
+      "credit": "René Rodríguez-Aldama, Ajla Šehović, Enes Pasalic and Sadmir Kudin pose Open Problem Three. Their paper credits Claude Carlet with the flat-sum map and the earlier componentwise characterization of balance, and records John Dillon’s observation about the image of the flat-sum map for almost perfect nonlinear maps.",
+      "motivation": "The sum of a permutation on a two-dimensional affine subspace assigns an output to that subspace. One can then ask how often each nonzero output occurs and whether the parity of the ambient dimension governs those counts.",
+      "statement": "Let $n\\ge 2$ and let $F\\colon\\mathbb{F}_{2^n}\\to\\mathbb{F}_{2^n}$ be an almost perfect nonlinear (APN) permutation. Let $\\mathcal A_{2,n}$ be the set of all two-dimensional affine subspaces of $\\mathbb{F}_{2^n}$ over $\\mathbb{F}_2$. Define the sum map and its fiber sizes by\n$$\n\\Phi_F(A)=\\sum_{x\\in A} F(x),\\qquad\nm_F(b)=\\bigl|\\{A\\in\\mathcal A_{2,n}\\mid \\Phi_F(A)=b\\}\\bigr|\n$$\nfor $A\\in\\mathcal A_{2,n}$ and $b\\in\\mathbb{F}_{2^n}$. Does every such $F$ satisfy the following assertions?\n\n- If $n$ is odd, $\\Phi_F$ is balanced. That is, $m_F(0)=0$ and $m_F(b)=m_F(c)$ for every pair of nonzero values $b,c\\in\\mathbb{F}_{2^n}$.\n- If $n$ is even, $\\Phi_F$ is two-balanced. That is, $m_F(0)=0$ and the nonzero values of $\\mathbb{F}_{2^n}$ can be partitioned into two nonempty classes on each of which $m_F$ is constant. In these even dimensions the two constants must be distinct.",
+      "title": "Two-flat sum distributions of APN permutations"
+    },
+    "zh": {
+      "contribution": "本目标同时表述开放问题三的两个分支。它询问每个几乎完美非线性置换在奇数维时是否使所有非零输出的原像等大，在偶数维时是否恰好出现两种不同的原像大小。两个分支都要求零值没有原像。",
+      "credit": "René Rodríguez-Aldama、Ajla Šehović、Enes Pasalic 和 Sadmir Kudin 提出了开放问题三。论文将二维平坦和映射及较早的平衡性分量判据归功于 Claude Carlet，并记载了 John Dillon 关于几乎完美非线性映射在该和值映射下的像集的观察。",
+      "motivation": "把置换在每个二维仿射平坦上的函数值加起来，便可统计每个非零输出在多少个平坦上出现。原问题考察环境空间维数的奇偶性是否决定这些计数的分布。",
+      "statement": "设 $n\\ge 2$，且 $F\\colon\\mathbb{F}_{2^n}\\to\\mathbb{F}_{2^n}$ 是一个几乎完美非线性（APN）置换。令 $\\mathcal A_{2,n}$ 为 $\\mathbb{F}_{2^n}$ 中所有在 $\\mathbb{F}_2$ 上的二维仿射子空间所成的集合。定义和映射及其原像大小\n$$\n\\Phi_F(A)=\\sum_{x\\in A} F(x),\\qquad\nm_F(b)=\\bigl|\\{A\\in\\mathcal A_{2,n}\\mid \\Phi_F(A)=b\\}\\bigr|\n$$\n其中 $A\\in\\mathcal A_{2,n}$，$b\\in\\mathbb{F}_{2^n}$。是否每个这样的 $F$ 都满足以下断言？\n\n- 若 $n$ 为奇数，则 $\\Phi_F$ 平衡，即 $m_F(0)=0$，且任意两个非零值 $b,c\\in\\mathbb{F}_{2^n}$ 都满足 $m_F(b)=m_F(c)$。\n- 若 $n$ 为偶数，则 $\\Phi_F$ 二平衡，即 $m_F(0)=0$，且 $\\mathbb{F}_{2^n}$ 的非零元素可分成两个非空部分，$m_F$ 在每个部分上均为常数。在这些偶数维情形下，这两个常数必不相同。",
+      "title": "APN 置换的二维平坦和分布"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-175720-A0F4-TwoFlatSumBalanceForAlmostPerfectNonlinearPermutations",
+  "review_scope": {
+    "boundary_cases": "The flat definition starts at dimension two and the odd branch starts at three. The even branch is conditional on an APN permutation, including at dimensions two and four where such a permutation cannot occur.",
+    "correspondence": {
+      "conclusion": "The zero output has no preimages, every nonzero fiber size agrees in odd dimension, and exactly two fiber sizes occur on nonzero outputs in even dimension.",
+      "correspondence": "Transport along a binary basis preserves sums, finite cardinalities and the derivative condition. The two value classes in the even branch are the level sets of the fiber size.",
+      "definitions": "Section Two supplies the APN and flat predicates. Equations Ten and Thirteen supply the flat sum and its fiber size. Pages nineteen and twenty-one define the two balance conditions.",
+      "hypotheses": "Every binary dimension from two onward is included. Each self-map under consideration is both a bijection and almost perfect nonlinear.",
+      "reviewer": "site-review-Wef3Pb2ZFTaX02UOEqMxWu3UfhmNbBOp3KUzTUXzR1g",
+      "scope": "The frozen proposition keeps the conjunction of the two parity-conditional assertions. It expresses the property whose truth the authors ask about and can receive either a proof or a disproof.",
+      "source_statement": "The two parity branches are stated together in Section Four, Open Problem Three, on page twenty-five of arXiv version two, and repeated on page twenty-six."
+    },
+    "dependencies": "The APN zero-fiber argument and the flat count justify the chosen representation. The frozen target imports Mathlib and uses finite sets, additive coordinates and natural cardinalities.",
+    "domains": "The additive group of the finite field is modeled by binary coordinate tuples. Inputs to the sum map are unordered four-point affine sets and the count is over their fibers.",
+    "nonvacuity": "The source gives the inverse permutation in odd dimension and Dillon’s permutation in dimension six. Both cases show that the hypotheses occur in the respective branches.",
+    "preparer": "site-publication-9378566c4466a24c5a48e5fcedd79c23c9923e4e",
+    "reviewer": "site-review-Wef3Pb2ZFTaX02UOEqMxWu3UfhmNbBOp3KUzTUXzR1g",
+    "source_sha256": "adc15532739ac567baaf727ff87b8e2c638bac47ee48c449e4afa897815e3648",
+    "target_digest": "855b3d60d4a9c8477480421643b2e52dfdb57ab9765125461af945a5fbd6e932"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Rodríguez-Aldama",
+      "Ajla Šehović",
+      "Enes Pasalic",
+      "Sadmir Kudin"
+    ],
+    "locator": "Section Four, Open Problem Three, on page twenty-five, immediately before Section Five.",
+    "path": "README.md",
+    "prior_credit": "Rodríguez-Aldama, Šehović, Pasalic and Kudin posed Open Problem Three. Section Four credits Claude Carlet with the flat-sum map in his work on almost bent functions and records John Dillon's observation about its surjectivity for APN maps. The paragraph before Theorem Four dot One credits Carlet with the earlier componentwise characterization of balance.",
+    "revision": "9378566c4466a24c5a48e5fcedd79c23c9923e4e",
+    "sha256": "adc15532739ac567baaf727ff87b8e2c638bac47ee48c449e4afa897815e3648"
+  },
+  "source_digest": "adc15532739ac567baaf727ff87b8e2c638bac47ee48c449e4afa897815e3648",
+  "sources": {
+    "README.md": {
+      "sha256": "adc15532739ac567baaf727ff87b8e2c638bac47ee48c449e4afa897815e3648"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let V := Fin n → ZMod 2\n    ∀ F : V → V, Function.Bijective F →\n      (∀ a b : V, a ≠ 0 →\n        Nat.card {x : V // F (x + a) + F x = b} ≤ 2) →\n      let fiberSize := fun b : V =>\n        Nat.card {A : Finset V //\n          A.card = 4 ∧ Finset.sum A (fun x => x) = 0 ∧ Finset.sum A F = b}\n      fiberSize 0 = 0 ∧\n        (Odd n → ∀ b c : V, b ≠ 0 → c ≠ 0 → fiberSize b = fiberSize c) ∧\n        (Even n →\n          ∃ b c : V, b ≠ 0 ∧ c ≠ 0 ∧ fiberSize b ≠ fiberSize c ∧\n            ∀ d : V, d ≠ 0 → fiberSize d = fiberSize b ∨ fiberSize d = fiberSize c)\n",
+    "state": "preparing",
+    "target_digest": "855b3d60d4a9c8477480421643b2e52dfdb57ab9765125461af945a5fbd6e932"
+  },
+  "target_id": "proposition"
+}
